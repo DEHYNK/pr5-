@@ -7,10 +7,15 @@ public class Main {
         WordAutomaton simple = new SimpleAutomaton();
         WordAutomaton fixed = new FixedAutomaton();
 
-        String[] examples = {"abcTESTabc", "abcTES", "TEST", "xyz", "TTEST", "TETEST", "TESTEST", "aTEbTES"};
-        System.out.println("рядок          проста  виправлена");
-        for (String s : examples) {
-            System.out.printf("%-14s %-7s %s%n", s, simple.result(s), fixed.result(s));
+        System.out.println("Приклади з завдання:");
+        for (String s : new String[]{"abcTESTabc", "abcTES", "TEST", "xyz", "aTEbTES"}) {
+            System.out.println("\"" + s + "\" -> " + fixed.result(s));
+        }
+
+        System.out.println();
+        System.out.println("Рядки де перша версія не знаходила слово:");
+        for (String s : new String[]{"TTEST", "TETEST", "aTTESTb"}) {
+            System.out.println("\"" + s + "\" було " + simple.result(s) + ", стало " + fixed.result(s));
         }
 
         System.out.println();
